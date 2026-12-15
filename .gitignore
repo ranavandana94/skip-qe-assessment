@@ -1,0 +1,27 @@
+# Maven build output
+target/
+
+# IDE configuration
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Operating system
+.DS_Store
+
+# Test reports and artifacts
+allure-results/
+allure-report/
+test-output/
+screenshots/
+
+# Logging
+logs/
+*.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example

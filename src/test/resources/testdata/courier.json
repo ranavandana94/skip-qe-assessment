@@ -1,0 +1,7 @@
+{
+  "name": "Automation Courier",
+  "email": "automation@example.com",
+  "phone": "+1-403-555-0100",
+  "vehicleType": "BIKE",
+  "active": true
+}

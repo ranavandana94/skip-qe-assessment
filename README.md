@@ -337,6 +337,12 @@ The complete suite was successfully executed during development.
 API, UI, smoke, regression and framework groups were also
 executed independently.
 
+### Allure Execution Report
+
+All seven automated tests passed successfully during local execution.
+
+![Allure Execution Report](docs/evidence/allure-report1.png)
+
 ## Application Findings
 
 Detailed findings are documented in

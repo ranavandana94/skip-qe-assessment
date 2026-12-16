@@ -1,10 +1,9 @@
-
 package com.skip.automation.ui.pages;
 
+import com.skip.automation.ui.components.BookingModal;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import com.skip.automation.ui.components.BookingModal;
 
 public class ShiftsPage extends BasePage {
 

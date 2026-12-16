@@ -34,7 +34,7 @@ public class ApiLoggingFilter implements Filter {
         String requestDetails = """
                 Method: %s
                 URL: %s
-
+                
                 Request Body:
                 %s
                 """.formatted(
@@ -71,7 +71,7 @@ public class ApiLoggingFilter implements Filter {
                     Status Code: %s
                     Response Time: %s ms
                     Content Type: %s
-
+                    
                     Response Body:
                     %s
                     """.formatted(

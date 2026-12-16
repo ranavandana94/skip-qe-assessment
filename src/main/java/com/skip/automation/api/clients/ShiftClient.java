@@ -11,7 +11,6 @@ public class ShiftClient {
     private static final String ENDPOINT = "/shifts";
 
     public Response createShift(ShiftRequest request) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .body(request)
@@ -20,7 +19,6 @@ public class ShiftClient {
     }
 
     public Response getShift(long shiftId) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .pathParam("id", shiftId)
@@ -29,7 +27,6 @@ public class ShiftClient {
     }
 
     public Response deleteShift(long shiftId) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .pathParam("id", shiftId)

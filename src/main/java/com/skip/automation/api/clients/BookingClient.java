@@ -11,7 +11,6 @@ public class BookingClient {
     private static final String ENDPOINT = "/bookings";
 
     public Response createBooking(BookingRequest request) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .body(request)
@@ -20,7 +19,6 @@ public class BookingClient {
     }
 
     public Response getBooking(long bookingId) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .pathParam("id", bookingId)
@@ -29,7 +27,6 @@ public class BookingClient {
     }
 
     public Response cancelBooking(long bookingId) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .pathParam("id", bookingId)
@@ -38,7 +35,6 @@ public class BookingClient {
     }
 
     public Response getBookingsByShift(long shiftId) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .queryParam("shiftId", shiftId)

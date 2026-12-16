@@ -14,7 +14,6 @@ public final class RequestSpecFactory {
     }
 
     public static RequestSpecification getRequestSpec() {
-
         return new RequestSpecBuilder()
                 .setBaseUri(ConfigManager.get("api.base.url"))
                 .setContentType(ContentType.JSON)
@@ -25,7 +24,7 @@ public final class RequestSpecFactory {
                                         ConfigManager.getInt("api.connection.timeout.ms"))
                                 .setParam("http.socket.timeout",
                                         ConfigManager.getInt("api.read.timeout.ms"))))
-                                .addFilter(new ApiLoggingFilter())
+                .addFilter(new ApiLoggingFilter())
                 .build();
     }
 }

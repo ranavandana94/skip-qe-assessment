@@ -11,7 +11,6 @@ public class CourierClient {
     private static final String ENDPOINT = "/couriers";
 
     public Response createCourier(CourierRequest request) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .body(request)
@@ -20,7 +19,6 @@ public class CourierClient {
     }
 
     public Response getCourier(long courierId) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .pathParam("id", courierId)
@@ -29,7 +27,6 @@ public class CourierClient {
     }
 
     public Response deleteCourier(long courierId) {
-
         return given()
                 .spec(RequestSpecFactory.getRequestSpec())
                 .pathParam("id", courierId)

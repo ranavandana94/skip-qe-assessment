@@ -1,4 +1,3 @@
-
 package com.skip.automation.tests.api;
 
 import com.skip.automation.api.specifications.RequestSpecFactory;

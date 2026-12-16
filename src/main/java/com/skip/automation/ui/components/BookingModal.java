@@ -1,4 +1,3 @@
-
 package com.skip.automation.ui.components;
 
 import com.skip.automation.ui.pages.BasePage;
@@ -44,9 +43,7 @@ public class BookingModal extends BasePage {
     }
 
     public void confirmBooking() {
-
         click(confirmButton);
-
         waitForInvisible(bookingDialog);
     }
 }

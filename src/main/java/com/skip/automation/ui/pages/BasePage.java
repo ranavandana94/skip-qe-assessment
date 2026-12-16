@@ -34,8 +34,7 @@ public abstract class BasePage {
     }
 
     protected void click(By locator) {
-        wait.until(
-                        ExpectedConditions.elementToBeClickable(locator))
+        wait.until(ExpectedConditions.elementToBeClickable(locator))
                 .click();
     }
 

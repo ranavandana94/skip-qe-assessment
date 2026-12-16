@@ -18,7 +18,6 @@
 
     <!-- Centralized Version Management -->
     <properties>
-
         <!-- Java Configuration -->
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -41,9 +40,8 @@
         <!-- Maven Plugins -->
         <compiler.version>3.13.0</compiler.version>
         <surefire.version>3.5.2</surefire.version>
-        <allure-maven.version>2.15.2</allure-maven.version>
-
-
+        <allure.maven.version>2.15.2</allure.maven.version>
+        <allure.report.version>2.29.0</allure.report.version>
     </properties>
 
     <!-- Dependency Version Alignment -->
@@ -188,20 +186,14 @@
                 <version>${surefire.version}</version>
 
                 <configuration>
-
                     <!-- Resource-Efficient Execution -->
                     <forkCount>1</forkCount>
                     <reuseForks>true</reuseForks>
 
                     <!-- Runtime Configuration -->
                     <systemPropertyVariables>
-
-
-
                         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
-
                     </systemPropertyVariables>
-
                 </configuration>
             </plugin>
 
@@ -209,13 +201,12 @@
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>
-                <version>${allure-maven.version}</version>
+                <version>${allure.maven.version}</version>
 
                 <configuration>
-                    <reportVersion>${allure.version}</reportVersion>
+                    <reportVersion>${allure.report.version}</reportVersion>
                     <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
                 </configuration>
-
             </plugin>
 
         </plugins>

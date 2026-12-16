@@ -1,5 +1,6 @@
 package com.skip.automation.api.filters;
 
+import io.qameta.allure.Allure;
 import io.restassured.filter.Filter;
 import io.restassured.filter.FilterContext;
 import io.restassured.response.Response;
@@ -19,29 +20,88 @@ public class ApiLoggingFilter implements Filter {
             FilterableResponseSpecification responseSpec,
             FilterContext context) {
 
-        logger.info("API Request: {} {}",
-                request.getMethod(), request.getURI());
+        String method = request.getMethod();
+        String uri = request.getURI();
 
-        if (request.getBody() != null) {
-            logger.debug("Request Body: {}",
-                    (Object) request.getBody());
+        Object requestBody = request.getBody();
+
+        logger.info("API Request: {} {}", method, uri);
+
+        if (requestBody != null) {
+            logger.debug("Request Body: {}", requestBody);
         }
 
+        String requestDetails = """
+                Method: %s
+                URL: %s
+
+                Request Body:
+                %s
+                """.formatted(
+                method,
+                uri,
+                requestBody == null
+                        ? "No request body"
+                        : requestBody.toString()
+        );
+
+        Allure.addAttachment(
+                "Request - " + method + " " + uri,
+                "text/plain",
+                requestDetails,
+                ".txt"
+        );
+
         try {
-            Response response = context.next(request, responseSpec);
 
-            logger.info("API Response: Status={}, Time={} ms",
-                    response.getStatusCode(), response.getTime());
+            Response response =
+                    context.next(request, responseSpec);
 
-            logger.debug("Response Body: {}",
-                    response.getBody().asString());
+            String responseBody =
+                    response.getBody().asString();
+
+            logger.info(
+                    "API Response: Status={}, Time={} ms",
+                    response.getStatusCode(),
+                    response.getTime());
+
+            logger.debug("Response Body: {}", responseBody);
+
+            String responseDetails = """
+                    Status Code: %s
+                    Response Time: %s ms
+                    Content Type: %s
+
+                    Response Body:
+                    %s
+                    """.formatted(
+                    response.getStatusCode(),
+                    response.getTime(),
+                    response.getContentType(),
+                    responseBody
+            );
+
+            Allure.addAttachment(
+                    "Response - " + method + " " + uri,
+                    "text/plain",
+                    responseDetails,
+                    ".txt"
+            );
 
             return response;
 
         } catch (RuntimeException e) {
+
             logger.error("API request execution failed", e);
+
+            Allure.addAttachment(
+                    "API Execution Error",
+                    "text/plain",
+                    e.toString(),
+                    ".txt"
+            );
+
             throw e;
         }
     }
 }
-

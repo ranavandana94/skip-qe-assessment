@@ -37,4 +37,3 @@ public class CourierClient {
                 .delete(ENDPOINT + "/{id}");
     }
 }
-

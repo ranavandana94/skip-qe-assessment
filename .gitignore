@@ -12,6 +12,8 @@ target/
 .DS_Store
 
 # Test reports and artifacts
+# Allure generated files
+.allure/
 allure-results/
 allure-report/
 test-output/

@@ -10,4 +10,3 @@ public record CourierResponse(
         String createdAt
 ) {
 }
-

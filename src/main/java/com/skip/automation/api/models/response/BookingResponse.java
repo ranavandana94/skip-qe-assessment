@@ -13,4 +13,3 @@ public record BookingResponse(
         String cancelledAt
 ) {
 }
-

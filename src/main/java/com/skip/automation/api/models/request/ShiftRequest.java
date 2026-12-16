@@ -7,4 +7,3 @@ public record ShiftRequest(
         Integer capacity
 ) {
 }
-

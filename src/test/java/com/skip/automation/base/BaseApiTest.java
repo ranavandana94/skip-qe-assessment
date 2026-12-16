@@ -34,4 +34,3 @@ public class BaseApiTest {
                 .as(ShiftResponse.class);
     }
 }
-
